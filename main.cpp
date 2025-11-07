@@ -67,7 +67,7 @@ int main() {
 
         int choice;
         if (!(std::cin >> choice)) {
-            std::cout << "\n❌ Некорректный ввод! Пожалуйста, введите число.\n\n";
+            std::cout << "\nНекорректный ввод! Пожалуйста, введите число.\n\n";
             clearInputBuffer();
             continue;
         }
@@ -82,7 +82,7 @@ int main() {
 
                 int figType;
                 if (!(std::cin >> figType)) {
-                    std::cout << "❌ Некорректный ввод!\n\n";
+                    std::cout << "Некорректный ввод!\n\n";
                     clearInputBuffer();
                     break;
                 }
@@ -92,9 +92,9 @@ int main() {
                     std::cout << "Введите ширину и высоту: ";
                     if (std::cin >> w >> h) {
                         figures.push_back(std::make_shared<Rectangle<int>>(w, h));
-                        std::cout << "✅ Прямоугольник добавлен.\n\n";
+                        std::cout << "Прямоугольник добавлен.\n\n";
                     } else {
-                        std::cout << "❌ Ошибка ввода параметров!\n\n";
+                        std::cout << "Ошибка ввода параметров!\n\n";
                         clearInputBuffer();
                     }
                 } else if (figType == 2) {
@@ -102,9 +102,9 @@ int main() {
                     std::cout << "Введите верхнее основание, нижнее основание и высоту: ";
                     if (std::cin >> top >> bot >> h) {
                         figures.push_back(std::make_shared<Trapecia<int>>(top, bot, h));
-                        std::cout << "✅ Трапеция добавлена.\n\n";
+                        std::cout << "Трапеция добавлена.\n\n";
                     } else {
-                        std::cout << "❌ Ошибка ввода параметров!\n\n";
+                        std::cout << "Ошибка ввода параметров!\n\n";
                         clearInputBuffer();
                     }
                 } else if (figType == 3) {
@@ -112,13 +112,13 @@ int main() {
                     std::cout << "Введите длины диагоналей: ";
                     if (std::cin >> d1 >> d2) {
                         figures.push_back(std::make_shared<Romb<int>>(d1, d2));
-                        std::cout << "✅ Ромб добавлен.\n\n";
+                        std::cout << "Ромб добавлен.\n\n";
                     } else {
-                        std::cout << "❌ Ошибка ввода параметров!\n\n";
+                        std::cout << "Ошибка ввода параметров!\n\n";
                         clearInputBuffer();
                     }
                 } else {
-                    std::cout << "❌ Неизвестный тип фигуры.\n\n";
+                    std::cout << "Неизвестный тип фигуры.\n\n";
                 }
                 break;
             }
@@ -129,7 +129,7 @@ int main() {
 
             case 3: {
                 if (figures.size() == 0) {
-                    std::cout << "\n❌ Нет фигур для удаления.\n\n";
+                    std::cout << "\nНет фигур для удаления.\n\n";
                     break;
                 }
                 printAllFigures(figures);
@@ -137,9 +137,9 @@ int main() {
                 size_t idx;
                 if (std::cin >> idx && idx < figures.size()) {
                     figures.remove(idx);
-                    std::cout << "✅ Фигура #" << idx << " удалена.\n\n";
+                    std::cout << "Фигура #" << idx << " удалена.\n\n";
                 } else {
-                    std::cout << "❌ Неверный индекс!\n\n";
+                    std::cout << "Неверный индекс!\n\n";
                     clearInputBuffer();
                 }
                 break;
@@ -168,7 +168,7 @@ int main() {
                 break;
 
             default:
-                std::cout << "\n❌ Неверный выбор. Попробуйте снова.\n\n";
+                std::cout << "\nНеверный выбор. Попробуйте снова.\n\n";
         }
     }
 
